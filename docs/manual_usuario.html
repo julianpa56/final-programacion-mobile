@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manual de Usuario — Control Dólar e Inversiones</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 2cm 2.5cm;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+      font-size: 11pt;
+      line-height: 1.6;
+      color: #2c2c2c;
+      background: #fff;
+    }
+
+    /* ——— Portada ——— */
+    .portada {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      min-height: 90vh;
+      text-align: center;
+      page-break-after: always;
+    }
+    .portada .icono {
+      font-size: 72pt;
+      margin-bottom: 20px;
+    }
+    .portada h1 {
+      font-size: 28pt;
+      color: #1565C0;
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+    .portada .subtitulo {
+      font-size: 14pt;
+      color: #555;
+      margin-bottom: 40px;
+    }
+    .portada .meta {
+      font-size: 10pt;
+      color: #888;
+      margin-top: 60px;
+    }
+    .portada .meta strong { color: #555; }
+
+    /* ——— Índice ——— */
+    .indice {
+      page-break-after: always;
+    }
+    .indice h2 {
+      font-size: 18pt;
+      color: #1565C0;
+      border-bottom: 2px solid #1565C0;
+      padding-bottom: 6px;
+      margin-bottom: 20px;
+    }
+    .indice ol {
+      list-style: none;
+      counter-reset: indice-counter;
+      padding-left: 0;
+    }
+    .indice ol li {
+      counter-increment: indice-counter;
+      padding: 8px 0;
+      border-bottom: 1px dotted #ccc;
+      font-size: 11pt;
+    }
+    .indice ol li::before {
+      content: counter(indice-counter) ". ";
+      font-weight: 700;
+      color: #1565C0;
+    }
+
+    /* ——— Secciones ——— */
+    .seccion {
+      page-break-before: always;
+    }
+    .seccion:first-of-type {
+      page-break-before: auto;
+    }
+    h2 {
+      font-size: 16pt;
+      color: #1565C0;
+      border-bottom: 2px solid #E3F2FD;
+      padding-bottom: 6px;
+      margin-bottom: 16px;
+      margin-top: 10px;
+    }
+    h3 {
+      font-size: 12pt;
+      color: #1976D2;
+      margin-top: 20px;
+      margin-bottom: 8px;
+    }
+    h4 {
+      font-size: 11pt;
+      color: #333;
+      margin-top: 14px;
+      margin-bottom: 6px;
+    }
+    p {
+      margin-bottom: 10px;
+      text-align: justify;
+    }
+    ul, ol {
+      margin-bottom: 12px;
+      padding-left: 24px;
+    }
+    li {
+      margin-bottom: 5px;
+    }
+
+    /* ——— Cajas informativas ——— */
+    .nota {
+      background: #E3F2FD;
+      border-left: 4px solid #1565C0;
+      padding: 12px 16px;
+      margin: 14px 0;
+      border-radius: 0 6px 6px 0;
+      font-size: 10pt;
+    }
+    .nota strong { color: #1565C0; }
+    .advertencia {
+      background: #FFF3E0;
+      border-left: 4px solid #EF6C00;
+      padding: 12px 16px;
+      margin: 14px 0;
+      border-radius: 0 6px 6px 0;
+      font-size: 10pt;
+    }
+    .advertencia strong { color: #EF6C00; }
+    .consejo {
+      background: #E8F5E9;
+      border-left: 4px solid #2E7D32;
+      padding: 12px 16px;
+      margin: 14px 0;
+      border-radius: 0 6px 6px 0;
+      font-size: 10pt;
+    }
+    .consejo strong { color: #2E7D32; }
+
+    /* ——— Pasos numerados ——— */
+    .paso {
+      display: flex;
+      align-items: flex-start;
+      margin-bottom: 14px;
+    }
+    .paso-num {
+      flex-shrink: 0;
+      width: 32px;
+      height: 32px;
+      background: #1565C0;
+      color: #fff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 13pt;
+      margin-right: 14px;
+      margin-top: 2px;
+    }
+    .paso-contenido {
+      flex: 1;
+    }
+    .paso-contenido p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* ——— Tabla ——— */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      font-size: 10pt;
+    }
+    th {
+      background: #1565C0;
+      color: #fff;
+      padding: 8px 12px;
+      text-align: left;
+      font-weight: 600;
+    }
+    td {
+      padding: 7px 12px;
+      border-bottom: 1px solid #e0e0e0;
+    }
+    tr:nth-child(even) td {
+      background: #FAFAFA;
+    }
+
+    /* ——— Iconos de texto ——— */
+    .icono-inline {
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      text-align: center;
+      font-size: 14pt;
+      vertical-align: middle;
+      margin: 0 2px;
+    }
+
+    /* ——— Footer ——— */
+    .footer {
+      margin-top: 40px;
+      padding-top: 16px;
+      border-top: 1px solid #ddd;
+      text-align: center;
+      font-size: 9pt;
+      color: #999;
+    }
+
+    /* ——— Navegación visual ——— */
+    .barra-nav {
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      background: #F5F5F5;
+      border: 1px solid #E0E0E0;
+      border-radius: 12px;
+      padding: 10px 8px;
+      margin: 16px 0;
+    }
+    .barra-nav .nav-item {
+      text-align: center;
+      font-size: 9pt;
+      color: #666;
+    }
+    .barra-nav .nav-item.activo {
+      color: #1565C0;
+      font-weight: 700;
+    }
+    .barra-nav .nav-item .nav-icono {
+      font-size: 18pt;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .separador {
+      height: 1px;
+      background: #E0E0E0;
+      margin: 20px 0;
+    }
+
+    .pantalla-ejemplo {
+      background: #FAFAFA;
+      border: 1px solid #E0E0E0;
+      border-radius: 10px;
+      padding: 16px;
+      margin: 14px 0;
+    }
+    .pantalla-ejemplo .titulo-pantalla {
+      font-weight: 700;
+      font-size: 11pt;
+      color: #333;
+      margin-bottom: 6px;
+    }
+    .pantalla-ejemplo .descripcion-pantalla {
+      font-size: 10pt;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ==================== PORTADA ==================== -->
+<div class="portada">
+  <div class="icono">💵</div>
+  <h1>Control Dólar e Inversiones</h1>
+  <div class="subtitulo">Manual de Usuario</div>
+  <p style="max-width:420px; color:#666; font-size: 11pt;">
+    Guía completa para instalar, configurar y aprovechar al máximo todas las funcionalidades de la aplicación.
+  </p>
+  <div class="meta">
+    <p><strong>Versión:</strong> 1.0.0</p>
+    <p><strong>Plataforma:</strong> Android</p>
+    <p><strong>Fecha:</strong> Noviembre 2026</p>
+  </div>
+</div>
+
+<!-- ==================== ÍNDICE ==================== -->
+<div class="indice">
+  <h2>Índice de Contenidos</h2>
+  <ol>
+    <li>Introducción</li>
+    <li>Instalación de la Aplicación</li>
+    <li>Primer Inicio: Consentimiento de Conexión</li>
+    <li>Crear tu Cuenta</li>
+    <li>Iniciar Sesión</li>
+    <li>Pantalla Principal: Dashboard</li>
+    <li>Consultar Cotizaciones en Vivo</li>
+    <li>Ver el Historial de Cotizaciones</li>
+    <li>Registrar Operaciones (Compras y Ventas)</li>
+    <li>Consultar tus Inversiones y Tenencias</li>
+    <li>Ajustes de la Aplicación</li>
+    <li>Modo Sin Conexión (Offline)</li>
+    <li>Preguntas Frecuentes</li>
+  </ol>
+</div>
+
+<!-- ==================== 1. INTRODUCCIÓN ==================== -->
+<div class="seccion">
+  <h2>1. Introducción</h2>
+  <p>
+    <strong>Control Dólar e Inversiones</strong> es una aplicación móvil diseñada para ayudarte a seguir en tiempo real las cotizaciones del dólar en Argentina (Blue, Oficial, MEP, CCL, Tarjeta, Mayorista y Cripto), y al mismo tiempo llevar un registro ordenado de tus operaciones de compra y venta de divisas.
+  </p>
+  <p>
+    La aplicación calcula automáticamente tu cartera de inversiones: cuánto invertiste, cuánto vale hoy, y cuánto ganaste o perdiste en cada tipo de dólar. Todo esto funciona de manera <strong>local en tu dispositivo</strong>, sin necesidad de crear cuentas en servidores externos.
+  </p>
+
+  <h3>¿Qué podés hacer con la app?</h3>
+  <ul>
+    <li>Consultar las cotizaciones actualizadas de todos los tipos de dólar.</li>
+    <li>Ver la evolución histórica de los precios en gráficos interactivos.</li>
+    <li>Registrar tus compras y ventas de dólares.</li>
+    <li>Ver tu cartera de inversiones con cálculos de ganancia y pérdida.</li>
+    <li>Usar la app sin conexión a internet gracias al respaldo local.</li>
+  </ul>
+
+  <div class="nota">
+    <strong>ℹ️ Nota:</strong> Toda tu información (datos personales, operaciones, historial) se almacena exclusivamente en tu teléfono. La app no envía tus datos a ningún servidor.
+  </div>
+</div>
+
+<!-- ==================== 2. INSTALACIÓN ==================== -->
+<div class="seccion">
+  <h2>2. Instalación de la Aplicación</h2>
+
+  <h3>Requisitos mínimos</h3>
+  <table>
+    <tr><th>Requisito</th><th>Valor mínimo</th></tr>
+    <tr><td>Sistema operativo</td><td>Android 6.0 (Marshmallow) o superior</td></tr>
+    <tr><td>Espacio disponible</td><td>Aproximadamente 70 MB</td></tr>
+    <tr><td>Conexión a internet</td><td>Opcional (funciona en modo offline)</td></tr>
+  </table>
+
+  <h3>Pasos de instalación</h3>
+
+  <div class="paso">
+    <div class="paso-num">1</div>
+    <div class="paso-contenido">
+      <p>Obtené el archivo <strong>app-release.apk</strong> (ya sea descargándolo o recibiéndolo por correo, pendrive, etc.).</p>
+    </div>
+  </div>
+
+  <div class="paso">
+    <div class="paso-num">2</div>
+    <div class="paso-contenido">
+      <p>En tu teléfono, abrí el archivo APK. Si es la primera vez que instalás una app de esta forma, Android te pedirá que <strong>habilites la instalación desde fuentes desconocidas</strong>. Seguí las instrucciones en pantalla para permitirlo.</p>
+    </div>
+  </div>
+
+  <div class="paso">
+    <div class="paso-num">3</div>
+    <div class="paso-contenido">
+      <p>Presioná <strong>"Instalar"</strong> y esperá a que termine el proceso.</p>
+    </div>
+  </div>
+
+  <div class="paso">
+    <div class="paso-num">4</div>
+    <div class="paso-contenido">
+      <p>Una vez instalada, encontrarás la app en tu cajón de aplicaciones con el nombre <strong>"Control Dólar"</strong>.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== 3. PRIMER INICIO ==================== -->
+<div class="seccion">
+  <h2>3. Primer Inicio: Consentimiento de Conexión</h2>
+  <p>
+    La primera vez que abras la aplicación, verás una pantalla especial que te explica cómo funciona la conexión a internet.
+  </p>
+  <p>
+    La app necesita consultar un servicio público de cotizaciones llamado <strong>DolarApi.com</strong> para mostrarte los precios actualizados del dólar. Antes de hacerlo, te pide tu autorización explícita.
+  </p>
+
+  <div class="pantalla-ejemplo">
+    <div class="titulo-pantalla">📱 Pantalla de Consentimiento</div>
+    <div class="descripcion-pantalla">
+      Se muestra el texto <em>"Permiso de conexión a DolarApi.com"</em> junto con una explicación clara de que el único sitio consultado es <code>dolarapi.com</code> y que no se envía información personal.
+    </div>
+  </div>
+
+  <div class="paso">
+    <div class="paso-num">1</div>
+    <div class="paso-contenido">
+      <p>Leé la información presentada en la pantalla.</p>
+    </div>
+  </div>
+
+  <div class="paso">
+    <div class="paso-num">2</div>
+    <div class="paso-contenido">
+      <p>Presioná el botón <strong>"Permitir conexión a DolarApi.com"</strong> para autorizar la consulta de cotizaciones en vivo.</p>
+    </div>
+  </div>
+
+  <div class="consejo">
+    <strong>💡 Consejo:</strong> Si preferís no conectarte a internet, podés usar la app en <strong>modo offline</strong>. Podrás cambiar esta preferencia más adelante desde la sección de Ajustes.
+  </div>
+</div>
+
+<!-- ==================== 4. CREAR CUENTA ==================== -->
+<div class="seccion">
+  <h2>4. Crear tu Cuenta</h2>
+  <p>
+    Después de otorgar el consentimiento de conexión, la app te mostrará la pantalla de inicio de sesión. Como es la primera vez, necesitás crear una cuenta local.
+  </p>
+
+  <div class="paso">
+    <div class="paso-num">1</div>
+    <div class="paso-contenido">
+      <p>Tocá el enlace <strong>"¿No tenés cuenta? Registrate acá"</strong> que aparece debajo del formulario de inicio de sesión.</p>
+    </div>
+  </div>
+
+  <div class="paso">
+    <div class="paso-num">2</div>
+    <div class="paso-contenido">
+      <p>Completá el formulario de registro:</p>
+      <ul>
+        <li><strong>Nombre completo:</strong> Tu nombre (por ejemplo, "María García").</li>
+        <li><strong>Correo electrónico:</strong> Un email válido que te sirva como identificador.</li>
+        <li><strong>Contraseña:</strong> Una contraseña segura de entre 6 y 72 caracteres.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="paso">
+    <div class="paso-num">3</div>
+    <div class="paso-contenido">
+      <p>Presioná el botón <strong>"Registrarme"</strong>. La app creará tu cuenta y te iniciará sesión automáticamente.</p>
+    </div>
+  </div>
+
+  <div class="nota">
+    <strong>ℹ️ Nota:</strong> Tu cuenta es completamente local. Los datos se guardan de forma segura únicamente en tu teléfono. Si desinstalás la app, tus datos se eliminarán.
+  </div>
+</div>
+
+<!-- ==================== 5. INICIAR SESIÓN ==================== -->
+<div class="seccion">
+  <h2>5. Iniciar Sesión</h2>
+  <p>
+    Si ya tenés una cuenta creada, simplemente ingresá tus credenciales para acceder.
+  </p>
+
+  <div class="paso">
+    <div class="paso-num">1</div>
+    <div class="paso-contenido">
+      <p>Ingresá tu <strong>correo electrónico</strong> en el primer campo del formulario.</p>
+    </div>
+  </div>
+
+  <div class="paso">
+    <div class="paso-num">2</div>
+    <div class="paso-contenido">
+      <p>Ingresá tu <strong>contraseña</strong> en el segundo campo.</p>
+    </div>
+  </div>
+
+  <div class="paso">
+    <div class="paso-num">3</div>
+    <div class="paso-contenido">
+      <p>Presioná el botón <strong>"Iniciar sesión"</strong>.</p>
+    </div>
+  </div>
+
+  <div class="advertencia">
+    <strong>⚠️ Importante:</strong> La sesión se mantiene activa por 2 horas. Pasado ese tiempo, la app te pedirá que vuelvas a ingresar tus credenciales por seguridad.
+  </div>
+</div>
+
+<!-- ==================== 6. DASHBOARD ==================== -->
+<div class="seccion">
+  <h2>6. Pantalla Principal: Dashboard</h2>
+  <p>
+    Al ingresar, la app te recibe con un saludo personalizado y una vista general de tu situación financiera. Esta es tu <strong>pantalla principal</strong> (Dashboard), accesible siempre desde el primer ícono de la barra de navegación inferior.
+  </p>
+
+  <h3>Barra de navegación</h3>
+  <p>En la parte inferior de la pantalla encontrarás cinco secciones principales:</p>
+
+  <div class="barra-nav">
+    <div class="nav-item activo"><span class="nav-icono">📊</span> Dashboard</div>
+    <div class="nav-item"><span class="nav-icono">💱</span> Cotizaciones</div>
+    <div class="nav-item"><span class="nav-icono">📈</span> Histórico</div>
+    <div class="nav-item"><span class="nav-icono">📋</span> Operaciones</div>
+    <div class="nav-item"><span class="nav-icono">🥧</span> Inversiones</div>
+  </div>
+
+  <h3>¿Qué muestra el Dashboard?</h3>
+
+  <h4>Tarjetas de Resumen (KPIs)</h4>
+  <p>En la parte superior encontrarás cuatro tarjetas con información clave:</p>
+  <table>
+    <tr><th>Tarjeta</th><th>¿Qué indica?</th></tr>
+    <tr><td><strong>Total Invertido</strong></td><td>La suma en pesos de todo lo que compraste en dólares.</td></tr>
+    <tr><td><strong>Valor de Mercado</strong></td><td>Cuánto valen hoy tus dólares al precio actual de compra.</td></tr>
+    <tr><td><strong>Ganancia No Realizada</strong></td><td>Cuánto ganarías (o perderías) si vendieras todo ahora mismo.</td></tr>
+    <tr><td><strong>Ganancia Realizada</strong></td><td>Cuánto ganaste (o perdiste) efectivamente en las ventas que ya hiciste.</td></tr>
+  </table>
+
+  <h4>Cotizaciones de Referencia Rápida</h4>
+  <p>Justo debajo de las tarjetas, verás las cotizaciones resumidas del <strong>Dólar Blue</strong> y el <strong>Dólar Oficial</strong>, con precios de compra y venta actualizados.</p>
+
+  <h4>Gráficos Interactivos</h4>
+  <p>En la parte inferior del Dashboard se muestran tres gráficos:</p>
+  <ol>
+    <li><strong>Distribución de Inversión</strong> (gráfico de torta): Muestra qué porcentaje de tu cartera está en cada tipo de dólar.</li>
+    <li><strong>Compras vs. Ventas por Día</strong> (gráfico de barras): Compara los montos en pesos de tus compras y ventas diarias.</li>
+    <li><strong>Resultado Acumulado</strong> (gráfico de línea): Muestra cómo evolucionó tu ganancia neta a lo largo del tiempo.</li>
+  </ol>
+
+  <div class="consejo">
+    <strong>💡 Consejo:</strong> Deslizá hacia abajo en el Dashboard para actualizar las cotizaciones. También podés acceder a los <strong>Ajustes</strong> tocando el ícono de engranaje (⚙️) en la esquina superior derecha.
+  </div>
+</div>
+
+<!-- ==================== 7. COTIZACIONES ==================== -->
+<div class="seccion">
+  <h2>7. Consultar Cotizaciones en Vivo</h2>
+  <p>
+    La sección <strong>Cotizaciones</strong> (segundo ícono de la barra inferior, con símbolo 💱) te muestra el listado completo de todos los tipos de dólar disponibles en Argentina.
+  </p>
+
+  <h3>¿Qué información ves para cada tipo de dólar?</h3>
+  <ul>
+    <li><strong>Precio de Compra:</strong> Lo que te pagan si vendés dólares.</li>
+    <li><strong>Precio de Venta:</strong> Lo que te cobran si comprás dólares.</li>
+    <li><strong>Spread (diferencia):</strong> La diferencia monetaria y porcentual entre compra y venta. Un spread más bajo indica mayor eficiencia del mercado.</li>
+    <li><strong>Origen del dato:</strong> Un indicador en color te muestra si los datos vienen de la API en vivo (verde), de la caché (azul) o del respaldo local (naranja).</li>
+  </ul>
+
+  <h3>Tipos de dólar disponibles</h3>
+  <table>
+    <tr><th>Tipo</th><th>Descripción</th></tr>
+    <tr><td>Oficial</td><td>Cotización del Banco Central de la República Argentina.</td></tr>
+    <tr><td>Blue</td><td>Cotización del mercado informal (paralelo).</td></tr>
+    <tr><td>Bolsa / MEP</td><td>Dólar adquirido a través de bonos en el mercado bursátil.</td></tr>
+    <tr><td>CCL (Contado con Liquidación)</td><td>Similar al MEP pero con liquidación en el exterior.</td></tr>
+    <tr><td>Tarjeta</td><td>Cotización para gastos con tarjeta en el exterior (incluye impuestos).</td></tr>
+    <tr><td>Mayorista</td><td>Cotización para operaciones mayoristas entre bancos.</td></tr>
+    <tr><td>Cripto</td><td>Cotización del dólar en mercados de criptomonedas (ej. USDT).</td></tr>
+  </table>
+
+  <div class="nota">
+    <strong>ℹ️ Nota:</strong> Las cotizaciones se actualizan automáticamente cada 10 segundos mientras estés en la pantalla. Si la app pasa a segundo plano, la actualización se detiene para ahorrar batería y datos.
+  </div>
+
+  <p>También podés forzar la actualización tocando el botón de <strong>refresco</strong> (🔄) en la esquina superior derecha.</p>
+</div>
+
+<!-- ==================== 8. HISTÓRICO ==================== -->
+<div class="seccion">
+  <h2>8. Ver el Historial de Cotizaciones</h2>
+  <p>
+    La sección <strong>Histórico</strong> (tercer ícono 📈) te permite ver cómo evolucionaron los precios del dólar a lo largo del tiempo mediante un gráfico de líneas interactivo.
+  </p>
+
+  <h3>Cómo usar el Histórico</h3>
+
+  <div class="paso">
+    <div class="paso-num">1</div>
+    <div class="paso-contenido">
+      <p><strong>Elegir el tipo de dólar:</strong> En la fila de chips superior, seleccioná qué tipo de dólar querés analizar (Blue, Oficial, MEP, etc.).</p>
+    </div>
+  </div>
+
+  <div class="paso">
+    <div class="paso-num">2</div>
+    <div class="paso-contenido">
+      <p><strong>Elegir el rango temporal:</strong> Seleccioná cuánto tiempo hacia atrás querés ver: <strong>6 horas</strong>, <strong>24 horas</strong>, <strong>48 horas</strong> o <strong>7 días</strong>.</p>
+    </div>
+  </div>
+
+  <div class="paso">
+    <div class="paso-num">3</div>
+    <div class="paso-contenido">
+      <p><strong>Interactuar con el gráfico:</strong> Tocá cualquier punto del gráfico para ver el precio exacto y la fecha/hora correspondiente.</p>
+    </div>
+  </div>
+
+  <h3>Datos de ejemplo</h3>
+  <p>
+    Si acabás de instalar la app y aún no se acumularon suficientes capturas históricas, podés cargar <strong>datos de ejemplo de 48 horas</strong> desde la sección de Ajustes. Estos datos simulan fluctuaciones de mercado realistas para que puedas explorar el gráfico.
+  </p>
+
+  <div class="consejo">
+    <strong>💡 Consejo:</strong> La app guarda una "foto" de las cotizaciones automáticamente en intervalos regulares (configurables en Ajustes) para que el historial se construya con el paso del tiempo.
+  </div>
+</div>
+
+<!-- ==================== 9. OPERACIONES ==================== -->
+<div class="seccion">
+  <h2>9. Registrar Operaciones (Compras y Ventas)</h2>
+  <p>
+    La sección <strong>Operaciones</strong> (cuarto ícono 📋) es donde registrás tus compras y ventas de dólares. Esto permite a la app calcular tu cartera e inversiones.
+  </p>
+
+  <h3>Registrar una nueva operación</h3>
+
+  <div class="paso">
+    <div class="paso-num">1</div>
+    <div class="paso-contenido">
+      <p>Presioná el botón flotante <strong>"+ Nueva operación"</strong> en la esquina inferior derecha.</p>
+    </div>
+  </div>
+
+  <div class="paso">
+    <div class="paso-num">2</div>
+    <div class="paso-contenido">
+      <p>Seleccioná el <strong>tipo de operación</strong>: <strong>Compra</strong> o <strong>Venta</strong>.</p>
+    </div>
+  </div>
+
+  <div class="paso">
+    <div class="paso-num">3</div>
+    <div class="paso-contenido">
+      <p>Elegí el <strong>tipo de dólar</strong> (Blue, Oficial, MEP, etc.) en el menú desplegable.</p>
+    </div>
+  </div>
+
+  <div class="paso">
+    <div class="paso-num">4</div>
+    <div class="paso-contenido">
+      <p>Ingresá la <strong>cantidad de dólares</strong> involucrados en la operación (por ejemplo, 500).</p>
+    </div>
+  </div>
+
+  <div class="paso">
+    <div class="paso-num">5</div>
+    <div class="paso-contenido">
+      <p>Ingresá el <strong>precio en pesos</strong> al que se realizó la operación. Podés usar el botón <strong>"Precio actual"</strong> para autocompletar con la cotización vigente del mercado.</p>
+    </div>
+  </div>
+
+  <div class="paso">
+    <div class="paso-num">6</div>
+    <div class="paso-contenido">
+      <p>Presioná <strong>"Registrar operación"</strong> para guardarla.</p>
+    </div>
+  </div>
+
+  <div class="separador"></div>
+
+  <h3>Ver y filtrar operaciones</h3>
+  <p>
+    En el listado de operaciones podés aplicar filtros por <strong>tipo</strong> (Compra / Venta) y por <strong>casa de dólar</strong> para encontrar rápidamente lo que buscás. Cada tarjeta muestra la fecha, cantidad, precio y el costo total en pesos.
+  </p>
+
+  <h3>Eliminar una operación</h3>
+  <p>
+    Para eliminar una operación, deslizá la tarjeta hacia la izquierda o presioná el ícono de eliminar. La app te pedirá confirmación antes de borrar.
+  </p>
+
+  <div class="advertencia">
+    <strong>⚠️ Importante:</strong> Si intentás eliminar una compra que sustenta ventas posteriores, la app te mostrará una advertencia de <strong>inconsistencia</strong>. Esto significa que, al borrar esa compra, otras operaciones de venta posteriores quedarían sin stock suficiente para haberse realizado. Podés continuar igualmente o cancelar.
+  </div>
+
+  <div class="advertencia">
+    <strong>⚠️ Validación de stock:</strong> La app no te permitirá registrar una venta por una cantidad mayor a los dólares que tenés en cartera de ese tipo. Si intentás hacerlo, verás un mensaje indicando cuál es tu stock disponible.
+  </div>
+</div>
+
+<!-- ==================== 10. INVERSIONES ==================== -->
+<div class="seccion">
+  <h2>10. Consultar tus Inversiones y Tenencias</h2>
+  <p>
+    La sección <strong>Inversiones</strong> (quinto ícono 🥧) te da una vista detallada de tu cartera de dólares, desglosada por cada tipo de moneda.
+  </p>
+
+  <h3>¿Qué muestra cada tarjeta de tenencia?</h3>
+  <table>
+    <tr><th>Dato</th><th>¿Qué significa?</th></tr>
+    <tr><td><strong>Cantidad en cartera</strong></td><td>Cuántos dólares de ese tipo tenés actualmente.</td></tr>
+    <tr><td><strong>Costo promedio ponderado</strong></td><td>El precio promedio al que compraste tus dólares, ponderado por la cantidad de cada compra.</td></tr>
+    <tr><td><strong>Total invertido</strong></td><td>Cuántos pesos gastaste en total para comprar esos dólares.</td></tr>
+    <tr><td><strong>Valor de mercado actual</strong></td><td>Cuánto valen esos dólares al precio actual del mercado.</td></tr>
+    <tr><td><strong>Ganancia / Pérdida no realizada</strong></td><td>La diferencia entre el valor actual y lo que invertiste. Es "no realizada" porque aún no vendiste.</td></tr>
+  </table>
+
+  <div class="nota">
+    <strong>ℹ️ ¿Qué es el costo promedio ponderado?</strong><br>
+    Si compraste 100 dólares a $1.500 y luego 200 dólares a $1.600, tu costo promedio no es simplemente $1.550. Se calcula ponderando por cantidad: (100 × $1.500 + 200 × $1.600) ÷ 300 = <strong>$1.566,67</strong>. La app hace este cálculo automáticamente con precisión al centavo.
+  </div>
+</div>
+
+<!-- ==================== 11. AJUSTES ==================== -->
+<div class="seccion">
+  <h2>11. Ajustes de la Aplicación</h2>
+  <p>
+    Accedé a los Ajustes tocando el ícono de engranaje (⚙️) en la esquina superior derecha del Dashboard. Aquí podés configurar las siguientes opciones:
+  </p>
+
+  <h3>Opciones disponibles</h3>
+
+  <h4>Conexión a DolarApi.com</h4>
+  <p>
+    Un interruptor que te permite <strong>activar o desactivar</strong> la conexión a internet para consultar cotizaciones. Si lo desactivás, la app opera en <strong>modo offline</strong> usando los últimos datos guardados.
+  </p>
+
+  <h4>Frecuencia de captura histórica</h4>
+  <p>
+    Elegí cada cuántos minutos la app guarda una "foto" de las cotizaciones para construir tu historial. Las opciones son: <strong>5</strong>, <strong>15</strong>, <strong>30</strong> o <strong>60 minutos</strong>.
+  </p>
+
+  <h4>Datos de ejemplo (Demo)</h4>
+  <p>
+    Podés <strong>cargar datos de prueba</strong> con 48 horas de cotizaciones simuladas para explorar los gráficos. También podés <strong>borrar</strong> estos datos cuando ya no los necesites.
+  </p>
+
+  <h4>Cerrar sesión</h4>
+  <p>
+    El botón <strong>"Cerrar sesión"</strong> te desconecta de tu cuenta y te lleva de vuelta a la pantalla de inicio de sesión. Tus datos permanecen guardados y podés volver a ingresar con tu email y contraseña.
+  </p>
+</div>
+
+<!-- ==================== 12. MODO OFFLINE ==================== -->
+<div class="seccion">
+  <h2>12. Modo Sin Conexión (Offline)</h2>
+  <p>
+    Una de las fortalezas de <strong>Control Dólar</strong> es que funciona perfectamente incluso sin conexión a internet.
+  </p>
+
+  <h3>¿Cómo funciona?</h3>
+  <ul>
+    <li>Cada vez que la app obtiene cotizaciones en vivo, automáticamente las <strong>guarda como respaldo</strong> en tu teléfono.</li>
+    <li>Si perdés la conexión (o la desactivás manualmente), la app usa esos respaldos para mostrarte las últimas cotizaciones conocidas.</li>
+    <li>Aparecerá un <strong>banner naranja</strong> en la parte superior avisándote que estás en modo offline.</li>
+    <li>Las cotizaciones mostrarán un indicador <strong>"Respaldo (Offline)"</strong> en color naranja junto con la fecha y hora de la última actualización real.</li>
+  </ul>
+
+  <h3>¿Qué podés hacer en modo offline?</h3>
+  <table>
+    <tr><th>Funcionalidad</th><th>¿Disponible offline?</th></tr>
+    <tr><td>Ver cotizaciones (últimas guardadas)</td><td>✅ Sí</td></tr>
+    <tr><td>Registrar operaciones</td><td>✅ Sí</td></tr>
+    <tr><td>Ver tu cartera e inversiones</td><td>✅ Sí</td></tr>
+    <tr><td>Ver gráficos históricos</td><td>✅ Sí</td></tr>
+    <tr><td>Consultar cotizaciones en tiempo real</td><td>❌ No (requiere internet)</td></tr>
+  </table>
+
+  <div class="consejo">
+    <strong>💡 Consejo:</strong> Cuando recuperes la conexión, simplemente deslizá hacia abajo en el Dashboard o presioná el botón de refresco para actualizar las cotizaciones.
+  </div>
+</div>
+
+<!-- ==================== 13. PREGUNTAS FRECUENTES ==================== -->
+<div class="seccion">
+  <h2>13. Preguntas Frecuentes</h2>
+
+  <h4>¿La app envía mis datos personales a internet?</h4>
+  <p>
+    No. Toda tu información (nombre, email, operaciones, contraseña) se almacena de forma segura y exclusivamente en tu dispositivo. La única comunicación con internet es la consulta de cotizaciones a <code>dolarapi.com</code>, y solo si vos lo autorizás.
+  </p>
+
+  <h4>¿Qué pasa si desinstalo la app?</h4>
+  <p>
+    Se eliminan todos los datos locales, incluyendo tu cuenta, operaciones e historial. Te recomendamos tomar nota de tus operaciones importantes antes de desinstalar.
+  </p>
+
+  <h4>¿Puedo tener más de un usuario en el mismo teléfono?</h4>
+  <p>
+    Sí. Podés cerrar sesión y crear una nueva cuenta. Cada usuario tiene sus propias operaciones, cartera y configuración completamente separadas e independientes.
+  </p>
+
+  <h4>¿Cada cuánto se actualizan las cotizaciones?</h4>
+  <p>
+    Las cotizaciones se refrescan automáticamente <strong>cada 10 segundos</strong> mientras estés en la pantalla de Cotizaciones. También podés actualizar manualmente desde cualquier pantalla deslizando hacia abajo.
+  </p>
+
+  <h4>¿Por qué la app no me deja vender más dólares de los que tengo?</h4>
+  <p>
+    Es una medida de seguridad para mantener la coherencia de tu cartera. No podés vender más dólares de un tipo del que tenés registrados como comprados. Verificá tu stock disponible en la sección de Inversiones.
+  </p>
+
+  <h4>¿Los gráficos están vacíos? ¿Cómo los lleno?</h4>
+  <p>
+    Los gráficos se alimentan de tus operaciones y del historial de cotizaciones. Para ver datos inmediatamente, podés cargar <strong>datos de ejemplo</strong> desde Ajustes y registrar algunas operaciones de prueba.
+  </p>
+
+  <h4>Mi sesión expiró. ¿Perdí mis datos?</h4>
+  <p>
+    No. La expiración de sesión es solo una medida de seguridad. Tus datos siguen intactos. Solo necesitás volver a iniciar sesión con tu email y contraseña.
+  </p>
+</div>
+
+<!-- ==================== FOOTER ==================== -->
+<div class="footer" style="page-break-before: auto;">
+  <p><strong>Control Dólar e Inversiones</strong> — Manual de Usuario v1.0</p>
+  <p>Documento generado en noviembre de 2026.</p>
+  <p>Desarrollado como proyecto académico para la cátedra de Programación Mobile.</p>
+</div>
+
+</body>
+</html>
+
