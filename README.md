@@ -164,9 +164,3 @@ flutter build apk --release
 ```
 El archivo ejecutable se generará en:
 `build/app/outputs/flutter-apk/app-release.apk`
-
----
-
-## 📖 Guion de Demostración
-
-Para ver la secuencia recomendada para presentar la app a la cátedra, consultar el archivo [`DEMO.md`](DEMO.md).
